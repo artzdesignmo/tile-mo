@@ -57,14 +57,6 @@ select{ max-width:100%; }
 #selPanel:empty::after{ content:""; }
 .elem-list button{ display:block; width:100%; text-align:left; margin-bottom:4px; }
 #loadError{ display:none; margin:14px 22px 0; padding:12px 16px; border:1px solid #e0b9b9; color:#b85c5c; border-radius:12px; background:var(--card); font-size:14px; }
-#proOverlay{ display:none; position:fixed; inset:0; background:rgba(0,0,0,.45); z-index:50; align-items:center; justify-content:center; padding:16px; }
-#proOverlay.open{ display:flex; }
-#proDialog{ background:var(--card); color:var(--ink); border-radius:18px; max-width:460px; width:100%; padding:22px; border:1px solid var(--line); }
-#proDialog h2{ margin-top:0; font-size:20px; }
-#proDialog .testnote{ border:1px dashed var(--accent); border-radius:12px; padding:10px 12px; font-size:13px; color:var(--muted); line-height:1.6; }
-#proStatus{ font-size:13px; min-height:20px; margin:8px 0; }
-#proDialog .getrow{ display:flex; gap:10px; flex-wrap:wrap; margin:10px 0; }
-#proDialog .getrow a{ flex:1; text-align:center; text-decoration:none; }
 .varrow{ display:flex; gap:8px; flex-wrap:wrap; }
 .varrow canvas{ width:104px; height:104px; border:1px solid var(--line); border-radius:10px; cursor:pointer; background:#fff; }
 @media (max-width: 820px){
@@ -93,7 +85,7 @@ select{ max-width:100%; }
   </div>
 </header>
 
-<div id="loadError">Paper.js failed to load. Check your connection and reload — Tile Mo needs the Paper.js library from CDN.</div>
+<div id="loadError">Paper.js failed to load. Check your connection and reload — Tile needs the Paper.js library from CDN.</div>
 
 <div class="layout">
 <aside id="panel">
@@ -120,7 +112,7 @@ select{ max-width:100%; }
   <div class="row" id="symRow">
     <button class="btn active" data-sym="none">None</button>
     <button class="btn" data-sym="mirrorLR">Mirror ↔</button>
-    <span data-pro="sym"><button class="btn" data-sym="mirrorUD">Mirror ↕</button></span>
+    <button class="btn" data-sym="mirrorUD">Mirror ↕</button>
     <span data-pro="sym"><button class="btn" data-sym="mirror4">Four-way</button></span>
   </div>
   <div data-pro="kaleido">
@@ -136,8 +128,8 @@ select{ max-width:100%; }
     <button class="mbtn" data-shape="dot"><svg viewBox="0 0 24 24"><circle cx="12" cy="12" r="7" fill="#8a867e"/></svg><span data-i18n="m_dot">Dot</span></button>
     <button class="mbtn" data-shape="diamond"><svg viewBox="0 0 24 24"><path d="M12 3 L19 12 L12 21 L5 12 Z" fill="#8a867e"/></svg><span data-i18n="m_diamond">Diamond</span></button>
     <button class="mbtn" data-shape="star"><svg viewBox="0 0 24 24"><path d="M12 2 L14.7 8.9 L22 9.3 L16.5 14 L18.2 21.2 L12 17.2 L5.8 21.2 L7.5 14 L2 9.3 L9.3 8.9 Z" fill="#8a867e"/></svg><span data-i18n="m_star">Star</span></button>
-    <span data-pro="motif"><button class="mbtn" data-shape="ring"><svg viewBox="0 0 24 24"><circle cx="12" cy="12" r="8" fill="none" stroke="#8a867e" stroke-width="3"/></svg><span data-i18n="m_ring">Ring</span></button></span>
-    <span data-pro="motif"><button class="mbtn" data-shape="triangle"><svg viewBox="0 0 24 24"><path d="M12 4 L21 20 L3 20 Z" fill="#8a867e"/></svg><span data-i18n="m_triangle">Triangle</span></button></span>
+    <button class="mbtn" data-shape="ring"><svg viewBox="0 0 24 24"><circle cx="12" cy="12" r="8" fill="none" stroke="#8a867e" stroke-width="3"/></svg><span data-i18n="m_ring">Ring</span></button>
+    <button class="mbtn" data-shape="triangle"><svg viewBox="0 0 24 24"><path d="M12 4 L21 20 L3 20 Z" fill="#8a867e"/></svg><span data-i18n="m_triangle">Triangle</span></button>
     <span data-pro="motif"><button class="mbtn" data-shape="hexagon"><svg viewBox="0 0 24 24"><path d="M12 3 L20 8 L20 16 L12 21 L4 16 L4 8 Z" fill="#8a867e"/></svg><span data-i18n="m_hex">Hexagon</span></button></span>
     <span data-pro="motif"><button class="mbtn" data-shape="leaf"><svg viewBox="0 0 24 24"><path d="M12 2 C19 8 19 16 12 22 C5 16 5 8 12 2 Z" fill="#8a867e"/></svg><span data-i18n="m_leaf">Leaf</span></button></span>
     <span data-pro="motif"><button class="mbtn" data-shape="heart"><svg viewBox="0 0 24 24"><path d="M12 21 C4 15 2 10 2 7.5 C2 4.5 4.5 3 6.8 3 C9 3 11 4.5 12 6.5 C13 4.5 15 3 17.2 3 C19.5 3 22 4.5 22 7.5 C22 10 20 15 12 21 Z" fill="#8a867e"/></svg><span data-i18n="m_heart">Heart</span></button></span>
@@ -278,7 +270,7 @@ select{ max-width:100%; }
   <h2><span data-i18n="secExport">Export</span></h2>
   <div class="row">
     <button id="expPng" class="btn" data-i18n="expPng">PNG tile</button>
-    <button id="expSvg" class="btn" data-i18n="expSvg">SVG tile</button>
+    <span data-pro="svg"><button id="expSvg" class="btn" data-i18n="expSvg">SVG tile · PRO</button></span>
   </div>
   <div class="row">
     <span data-pro="hd"><button id="expHd" class="btn" data-i18n="expHd">PNG 2048 HD</button></span>
@@ -304,39 +296,7 @@ select{ max-width:100%; }
 </main>
 </div>
 
-<div id="proOverlay">
-  <div id="proDialog">
-    <h2 data-i18n="dlgTitle">Tile Mo Pro</h2>
-    <p data-i18n="dlgDesc">This feature is Pro. Pro unlocks every repeat mode, the full motif library, pen, deform, boolean, symbols, image tools, variants, animation, JSON share and HD export.</p>
-    <p class="testnote" data-i18n="dlgTest">TEST checkout links: these are test purchases — no real money is charged. Live checkout opens after the store is approved.</p>
-    <div class="getrow">
-      <a class="btn active" id="buyMonthly" href="#" target="_blank" rel="noopener" data-i18n="dlgMonthly">Get Pro Monthly — test</a>
-      <a class="btn active" id="buyLifetime" href="#" target="_blank" rel="noopener" data-i18n="dlgLifetime">Get Pro Lifetime — test</a>
-    </div>
-    <div class="row"><input id="proKeyInput" type="text" placeholder="License key" data-i18n-ph="dlgKeyPh"></div>
-    <div class="row">
-      <button id="validateKey" class="btn active" data-i18n="dlgValidate">Validate key</button>
-      <button id="closeDialog" class="btn" data-i18n="dlgClose">Close</button>
-    </div>
-    <p id="proStatus"></p>
-  </div>
-</div>
-
 <script>
-// ============================================================
-// TILE MO CONFIG — TEST WIRING (temporary, live approval pending)
-// To go live, replace ONLY the two checkout URLs below with the
-// live variant buy links. No API key or secret is stored here.
-// ============================================================
-var CONFIG = {
-  monthlyCheckout: "https://openx.lemonsqueezy.com/checkout/buy/934fa5b0-fe63-4707-b9cb-d303de1e127f",
-  lifetimeCheckout: "https://openx.lemonsqueezy.com/checkout/buy/d107e805-e8e9-42b0-9c1a-eb89078421be",
-  licenseValidateUrl: "https://api.lemonsqueezy.com/v1/licenses/validate",
-  instanceName: "tile-mo", // legacy fixed name: only reused by browsers that validated before per-browser instances (2026-10-29 hardening)
-  storeId: 508220 // Mountain Grey Lab store: keys from any other Lemon Squeezy store are rejected
-};
-// TEST checkout links: test purchases only, no real money charged.
-// Live checkout opens after the Lemon Squeezy store is approved.
 
 var PALETTES = [
   { name: "Classic", colors: ["#2f2b26", "#8a867e", "#d9d2c3", "#c96f4a", "#7ba7a0"] },
@@ -374,24 +334,17 @@ var I18N = {
     secAnim: "Animated preview", anim: "Animate",
     animHint: "Animates the editor canvas and the tiled preview together.",
     secSave: "Save & share", saveJson: "Save JSON", copyLink: "Copy share link",
-    secExport: "Export", expPng: "PNG tile", expSvg: "SVG tile", expHd: "PNG 2048 HD", expBatch: "Batch 4 palettes",
-    expHint: "SVG is true vector — open it in Illustrator to edit. Batch export downloads 4 files; allow multiple downloads if asked.",
+    secExport: "Export", expPng: "PNG tile", expSvg: "SVG tile · PRO", expHd: "PNG 2048 HD", expBatch: "Batch 4 palettes",
+    expHint: "SVG export is Pro. SVG is true vector — open it in Illustrator to edit. Batch export downloads 4 files; allow multiple downloads if asked.",
     editorTitle: "Editor — one tile", previewTitle: "Live tiled preview",
     hintDrag: "Drag shapes on the canvas to move them. Anything crossing an edge wraps to the opposite edge.",
     hintWrap: "The preview tiles the editor tile with the chosen repeat mode. Seams you see here are real.",
-    dlgTitle: "Tile Mo Pro", dlgTest: "TEST checkout links: these are test purchases — no real money is charged. Live checkout opens after the store is approved.",
-    dlgMonthly: "Get Pro Monthly — test", dlgLifetime: "Get Pro Lifetime — test",
-    dlgValidate: "Validate key", dlgClose: "Close", dlgKeyPh: "License key",
-    dlgDesc: "This feature is Pro. Pro unlocks every repeat mode, the full motif library, pen, deform, boolean, symbols, image tools, variants, animation, JSON share and HD export.",
     proBtn: "Go Pro", proBtnActive: "Pro active",
     selEmpty: "Nothing selected. Tap a shape on the canvas, or add a motif.",
     selSize: "Size", selAngle: "Angle", selCount: "Count", selStroke: "Stroke width",
     dup: "Duplicate", del: "Delete", noElements: "No elements yet.",
     boolEmpty: "Boolean needs two shapes or paths.",
     copied: "Share link copied.", copyFail: "Copy failed — the link is in the address bar.",
-    validOk: "Pro unlocked — thank you!", validBad: "This license key is not valid.",
-    validErr: "Could not reach the license server. Check your connection and try again — no Pro access was granted.",
-    validEmpty: "Enter a license key first.", validating: "Validating…"
   },
   zh: {
     tagline: "無縫圖案工作室 — 畫一次，鋪滿全版。",
@@ -421,24 +374,17 @@ var I18N = {
     secAnim: "動態預覽", anim: "播放動畫",
     animHint: "編輯畫布同拼貼預覽會一齊郁。",
     secSave: "儲存同分享", saveJson: "儲存 JSON", copyLink: "複製分享連結",
-    secExport: "匯出", expPng: "PNG 圖塊", expSvg: "SVG 圖塊", expHd: "PNG 2048 高清", expBatch: "批量 4 配色",
-    expHint: "SVG 係真矢量，入 Illustrator 可以再改。批量匯出會下載 4 個檔，有提示就允許多重下載。",
+    secExport: "匯出", expPng: "PNG 圖塊", expSvg: "SVG 圖塊 · PRO", expHd: "PNG 2048 高清", expBatch: "批量 4 配色",
+    expHint: "SVG 匯出係 Pro 功能。SVG 係真矢量，入 Illustrator 可以再改。批量匯出會下載 4 個檔，有提示就允許多重下載。",
     editorTitle: "編輯器 — 一個圖塊", previewTitle: "即時拼貼預覽",
     hintDrag: "拖畫布上面嘅圖形可以移動。任何嘢出邊都會由對邊包返入嚟。",
     hintWrap: "預覽會用揀好嘅重複方式鋪滿圖塊，見到嘅接縫就係真實接縫。",
-    dlgTitle: "Tile Mo Pro", dlgTest: "TEST 結帳連結：只係測試購買，唔會收真錢。商店批核之後先會開正式結帳。",
-    dlgMonthly: "月費 Pro — 測試", dlgLifetime: "終身 Pro — 測試",
-    dlgValidate: "驗證 Key", dlgClose: "關閉", dlgKeyPh: "License key",
-    dlgDesc: "呢個功能係 Pro。Pro 會解鎖全部重複方式、成個元素庫、手繪筆、變形、布林運算、符號、圖片工具、變體、動畫、JSON 分享同高清匯出。",
     proBtn: "升級 Pro", proBtnActive: "Pro 已啟用",
     selEmpty: "未揀任何嘢。點畫布上面嘅圖形，或者加一個元素。",
     selSize: "大小", selAngle: "角度", selCount: "數量", selStroke: "線粗",
     dup: "複製", del: "刪除", noElements: "暫時未有元素。",
     boolEmpty: "布林運算需要兩個圖形或者路徑。",
     copied: "分享連結已複製。", copyFail: "複製失敗 — 連結喺網址列。",
-    validOk: "Pro 已解鎖 — 多謝！", validBad: "呢個 license key 無效。",
-    validErr: "連唔到 license 伺服器。檢查網絡再試一次 — 未授予 Pro 權限。",
-    validEmpty: "請先輸入 license key。", validating: "驗證緊…"
   }
 };
 
@@ -486,10 +432,7 @@ function colorOf(d){
   return cols[(d.colorIdx || 0) % cols.length];
 }
 function $(id){ return document.getElementById(id); }
-function isPro(){
-  try { var v = JSON.parse(localStorage.getItem("tilemo_pro") || "null"); return !!(v && v.valid); }
-  catch (e) { return false; }
-}
+function isPro(){ return !!(window.MGLPro && MGLPro.isPro()); }
 function mulberry32(seed){
   var a = seed | 0;
   return function(){
@@ -1068,8 +1011,7 @@ function addMotif(shape){
   renderEditor();
   refreshSelectionPanel();
 }
-function openProDialog(){ $("proOverlay").classList.add("open"); }
-function closeProDialog(){ $("proOverlay").classList.remove("open"); }
+function openProDialog(){ if (window.MGLPro) MGLPro.open(); }
 function refreshLocks(){
   var pro = isPro();
   var els = document.querySelectorAll("[data-pro]");
@@ -1434,6 +1376,7 @@ function exportPNG(hd){
   if (state.items.some(function(i){ return i.kind === "image"; })) setTimeout(done, 900); else done();
 }
 async function exportSVG(){
+  if (!isPro()){ openProDialog(); return; }
   var W = state.tileSize;
   var cvs = document.createElement("canvas"); cvs.width = W; cvs.height = W;
   var sc = new paper.PaperScope(); sc.setup(cvs);
@@ -1465,94 +1408,6 @@ async function batchExport(){
   renderEditor();
 }
 
-// ---------------- license ----------------
-/* PRO-HARDEN-START */
-// One license instance per browser. The instance id is generated once and kept
-// in localStorage, so each browser consumes exactly one LS activation and the
-// dashboard activation limit can cap sharing. Browsers that validated before
-// this change have no stored id; they keep using the legacy fixed name so
-// their existing activation is reused, not consumed again.
-function getProInstance(){
-  try {
-    var id = localStorage.getItem("tilemo_instance");
-    if (!id){
-      id = "tilemo-" + Date.now().toString(36) + Math.random().toString(36).slice(2, 10);
-      localStorage.setItem("tilemo_instance", id);
-    }
-    return id;
-  } catch (e){ return CONFIG.instanceName; }
-}
-function lsMeta(data){
-  if (!data) return null;
-  if (data.meta) return data.meta;
-  if (data.data && data.data.meta) return data.data.meta;
-  return null;
-}
-function lsValid(data){
-  if (!data) return false;
-  var ok = !!((data.data && data.data.attributes && data.data.attributes.valid) ||
-    (data.meta && data.meta.valid) || data.valid);
-  if (!ok) return false;
-  var meta = lsMeta(data);
-  if (meta && meta.store_id && String(meta.store_id) !== String(CONFIG.storeId)) return false;
-  return true;
-}
-function savePro(key){
-  try { localStorage.setItem("tilemo_pro", JSON.stringify({ key: key, valid: true, at: Date.now() })); } catch (e) {}
-}
-function clearPro(){
-  try { localStorage.removeItem("tilemo_pro"); } catch (e) {}
-}
-function storedPro(){
-  try { var v = JSON.parse(localStorage.getItem("tilemo_pro") || "null"); return (v && v.valid) ? v : null; } catch (e){ return null; }
-}
-async function validateKey(){
-  var key = $("proKeyInput").value.trim();
-  var st = $("proStatus");
-  if (!key){ st.textContent = T("validEmpty"); return; }
-  st.textContent = T("validating");
-  try {
-    var res = await fetch(CONFIG.licenseValidateUrl, {
-      method: "POST",
-      headers: { "Content-Type": "application/json", "Accept": "application/json" },
-      body: JSON.stringify({ license_key: key, instance_name: getProInstance() })
-    });
-    var data = null;
-    try { data = await res.json(); } catch (e) {}
-    if (lsValid(data)){
-      savePro(key);
-      st.textContent = T("validOk");
-      refreshLocks();
-    } else {
-      st.textContent = T("validBad");
-    }
-  } catch (err){
-    st.textContent = T("validErr");
-  }
-}
-// Re-check a stored Pro unlock on load: an expired, cancelled or disabled key
-// drops Pro. A network failure keeps Pro (offline grace) — only a definite
-// invalid response removes it. Legacy browsers without a stored instance id
-// re-check against the legacy fixed name, so no new activation is consumed.
-async function revalidatePro(){
-  var saved = storedPro();
-  if (!saved || !saved.key) return;
-  var instance = null;
-  try { instance = localStorage.getItem("tilemo_instance"); } catch (e) {}
-  try {
-    var res = await fetch(CONFIG.licenseValidateUrl, {
-      method: "POST",
-      headers: { "Content-Type": "application/json", "Accept": "application/json" },
-      body: JSON.stringify({ license_key: saved.key, instance_name: instance || CONFIG.instanceName })
-    });
-    var data = null;
-    try { data = await res.json(); } catch (e) {}
-    if (!lsValid(data)){ clearPro(); refreshLocks(); renderEditor(); }
-  } catch (err){
-    // offline or unreachable: keep the stored unlock (grace), do not lock out
-  }
-}
-/* PRO-HARDEN-END */
 
 // ---------------- controls sync ----------------
 function syncControlsFromState(){
@@ -1582,8 +1437,6 @@ function syncControlsFromState(){
 
 // ---------------- init ----------------
 function init(){
-  $("buyMonthly").href = CONFIG.monthlyCheckout;
-  $("buyLifetime").href = CONFIG.lifetimeCheckout;
   var savedTheme = null, savedLang = null;
   try { savedTheme = localStorage.getItem("tilemo_theme"); savedLang = localStorage.getItem("tilemo_lang"); } catch (e) {}
   if (savedTheme && THEMES.indexOf(savedTheme) >= 0) applyTheme(savedTheme); else applyTheme("silver");
@@ -1596,10 +1449,6 @@ function init(){
   });
   $("langBtn").addEventListener("click", function(){ applyLang(lang === "en" ? "zh" : "en"); });
   $("proBtn").addEventListener("click", openProDialog);
-  $("closeDialog").addEventListener("click", closeProDialog);
-  $("proOverlay").addEventListener("click", function(e){ if (e.target === $("proOverlay")) closeProDialog(); });
-  $("validateKey").addEventListener("click", validateKey);
-  revalidatePro();
 
   $("tileSize").addEventListener("input", function(e){
     var nv = parseInt(e.target.value, 10);
@@ -1798,7 +1647,133 @@ function init(){
   refreshSelectionPanel();
 }
 
+document.addEventListener("DOMContentLoaded", function(){
+  if (!window.MGLPro) return;
+  MGLPro.setFeatures(
+    ["Half-drop, brick and mirror repeats, plus 5 × 5 grid", "Four-way symmetry and kaleidoscope", "6 extra motifs (hexagon, leaf, heart, moon, cross, flower)", "Palettes 2–4", "Hand pen, deform, style, boolean and symbols", "Image tools and variants", "Animated preview", "JSON save and share link", "SVG export, 2048px HD PNG and batch export"],
+    ["半錯、磚砌同鏡像重複，加 5 × 5 格", "四向對稱同萬花筒", "6 個額外元素（六角形、葉子、愛心、月亮、十字、花）", "配色 2–4", "手繪筆、變形、風格、布林運算同符號", "圖片工具同變體", "動態預覽", "JSON 儲存同分享連結", "SVG 匯出、2048px 高清 PNG 同批量匯出"]);
+  MGLPro.onChange(function(){ refreshLocks(); });
+  MGLPro.init();
+});
 init();
+</script>
+<!-- ===== MGL Pro (standard module, paste before </body>) ===== -->
+<style>
+#mglProOverlay{position:fixed;inset:0;background:rgba(20,22,26,.55);display:none;align-items:center;justify-content:center;z-index:9999;padding:18px}
+#mglProOverlay.open{display:flex}
+#mglProCard{background:var(--panel,#fff);color:var(--ink,#1c1e22);border:1px solid var(--line,#d8dbe0);border-radius:16px;max-width:420px;width:100%;padding:26px 24px;box-shadow:0 24px 60px rgba(0,0,0,.25);font-family:inherit;position:relative}
+#mglProCard h2{margin:0 0 6px;font-size:22px}
+#mglProCard .mgl-sub{margin:0 0 14px;opacity:.75;font-size:14px;line-height:1.5}
+#mglProCard ul{margin:0 0 16px;padding-left:18px;font-size:14px;line-height:1.65}
+#mglProCard .mgl-prices{display:flex;gap:8px;margin:0 0 14px}
+#mglProCard .mgl-price{flex:1;border:1px solid var(--line,#d8dbe0);border-radius:10px;padding:10px 6px;text-align:center;font-size:13px}
+#mglProCard .mgl-price b{display:block;font-size:16px}
+#mglProCard .mgl-buy{display:block;width:100%;padding:12px;border:0;border-radius:10px;background:var(--ink,#1c1e22);color:var(--panel,#fff);font-size:15px;cursor:pointer;text-align:center;text-decoration:none;box-sizing:border-box}
+#mglProCard .mgl-keyrow{display:flex;gap:8px;margin-top:14px}
+#mglProCard input{flex:1;padding:10px;border:1px solid var(--line,#d8dbe0);border-radius:10px;font-size:14px;background:transparent;color:inherit;min-width:0}
+#mglProCard .mgl-unlock{padding:10px 16px;border:1px solid var(--line,#d8dbe0);border-radius:10px;background:transparent;color:inherit;cursor:pointer;font-size:14px}
+#mglProCard .mgl-msg{min-height:18px;font-size:13px;margin-top:8px;opacity:.8}
+#mglProCard .mgl-close{position:absolute;top:10px;right:14px;border:0;background:none;font-size:20px;cursor:pointer;color:inherit;opacity:.6}
+</style>
+<div id="mglProOverlay" role="dialog" aria-modal="true">
+  <div id="mglProCard">
+    <button class="mgl-close" id="mglProClose" aria-label="Close">×</button>
+    <h2>MGL Pro</h2>
+    <p class="mgl-sub" id="mglProSub"></p>
+    <ul id="mglProFeatures"></ul>
+    <div class="mgl-prices">
+      <div class="mgl-price"><b>US$9.99</b><span data-mgl="perMonth"></span></div>
+      <div class="mgl-price"><b>US$88</b><span data-mgl="perYear"></span></div>
+      <div class="mgl-price"><b>US$166</b><span data-mgl="lifetime"></span></div>
+    </div>
+    <a class="mgl-buy" id="mglProBuy" href="https://openx-mo.vercel.app/pricing.html" target="_blank" rel="noopener"></a>
+    <div class="mgl-keyrow">
+      <input id="mglProKey" type="text" autocomplete="off" spellcheck="false">
+      <button class="mgl-unlock" id="mglProUnlock"></button>
+    </div>
+    <div class="mgl-msg" id="mglProMsg"></div>
+  </div>
+</div>
+<script>
+window.MGLPro = (function () {
+  var VALIDATE = 'https://openx-mo.vercel.app/api/pro/validate';
+  var KEY = 'mgl-pro-key', TS = 'mgl-pro-validated-at';
+  var pro = false, listeners = [], features = { en: [], zh: [] };
+  var T = {
+    en: { sub: 'One key unlocks Pro in every Mountain Grey Lab tool. Enter the same key in each tool to unlock it there.',
+      perMonth: '/ month', perYear: '/ year', lifetime: 'lifetime', buy: 'Get MGL Pro',
+      keyPh: 'Paste your Pro key', unlock: 'Unlock', checking: 'Checking…',
+      ok: 'Unlocked. Thank you!', bad: 'That key did not validate. Check it and try again.',
+      offline: 'Could not reach the validation server. Try again when online.' },
+    zh: { sub: '一條 key 解鎖所有 Mountain Grey Lab 工具嘅 Pro。喺每個工具輸入同一條 key 即可解鎖。',
+      perMonth: '/ 月', perYear: '/ 年', lifetime: '終身', buy: '購買 MGL Pro',
+      keyPh: '貼上你嘅 Pro key', unlock: '解鎖', checking: '驗證中…',
+      ok: '已解鎖，多謝支持！', bad: '呢條 key 驗證唔到，檢查後再試。',
+      offline: '連唔到驗證伺服器，上線後再試。' }
+  };
+  function lang() {
+    try { var l = localStorage.getItem('openx-lang'); if (l === 'zh' || l === 'en') return l; } catch (e) {}
+    return (document.documentElement.lang || '').toLowerCase().indexOf('zh') === 0 ? 'zh' : 'en';
+  }
+  function storedKey() {
+    try { return localStorage.getItem(KEY) || localStorage.getItem('openx-pro') || ''; } catch (e) { return ''; }
+  }
+  function setPro(v) {
+    if (pro !== v) { pro = v; listeners.forEach(function (f) { try { f(pro); } catch (e) {} }); }
+  }
+  function validate(key) {
+    return fetch(VALIDATE, { method: 'POST', headers: { 'Content-Type': 'application/json' },
+      body: JSON.stringify({ key: key }) })
+      .then(function (r) { return r.json(); })
+      .then(function (d) { return !!(d && d.valid); });
+  }
+  function saveKey(k) {
+    try { localStorage.setItem(KEY, k); localStorage.setItem(TS, String(Date.now())); } catch (e) {}
+  }
+  function init() {
+    var k = storedKey(); if (!k) return;
+    var ts = 0; try { ts = +localStorage.getItem(TS) || 0; } catch (e) {}
+    if (Date.now() - ts < 24 * 3600 * 1000) { setPro(true); return; }
+    validate(k).then(function (ok) {
+      if (ok) { saveKey(k); setPro(true); }
+      else { try { localStorage.removeItem(KEY); localStorage.removeItem(TS); } catch (e) {} setPro(false); }
+    }).catch(function () { setPro(true); }); // offline grace for an existing key
+  }
+  function render() {
+    var t = T[lang()];
+    document.getElementById('mglProSub').textContent = t.sub;
+    document.querySelectorAll('[data-mgl]').forEach(function (el) { el.textContent = t[el.getAttribute('data-mgl')]; });
+    document.getElementById('mglProBuy').textContent = t.buy;
+    document.getElementById('mglProKey').placeholder = t.keyPh;
+    document.getElementById('mglProUnlock').textContent = t.unlock;
+    var ul = document.getElementById('mglProFeatures'); ul.innerHTML = '';
+    (features[lang()] || []).forEach(function (f) {
+      var li = document.createElement('li'); li.textContent = f; ul.appendChild(li);
+    });
+  }
+  function open() { render(); document.getElementById('mglProOverlay').classList.add('open'); }
+  function close() { document.getElementById('mglProOverlay').classList.remove('open'); }
+  document.getElementById('mglProClose').addEventListener('click', close);
+  document.getElementById('mglProOverlay').addEventListener('click', function (e) { if (e.target === this) close(); });
+  document.getElementById('mglProUnlock').addEventListener('click', function () {
+    var t = T[lang()], msg = document.getElementById('mglProMsg');
+    var k = document.getElementById('mglProKey').value.trim();
+    if (!k) return;
+    msg.textContent = t.checking;
+    validate(k).then(function (ok) {
+      if (ok) { saveKey(k); setPro(true); msg.textContent = t.ok; setTimeout(close, 700); }
+      else msg.textContent = t.bad;
+    }).catch(function () { msg.textContent = t.offline; });
+  });
+  return {
+    init: init,
+    isPro: function () { return pro; },
+    onChange: function (f) { listeners.push(f); },
+    setFeatures: function (en, zh) { features = { en: en || [], zh: zh || en || [] }; },
+    open: open,
+    needPro: function (fn) { if (pro) { if (fn) fn(); return true; } open(); return false; }
+  };
+})();
 </script>
 </body>
 </html>
